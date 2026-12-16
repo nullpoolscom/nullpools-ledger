@@ -69,7 +69,7 @@ fn swap_without_route_is_rejected() {
 }
 
 #[test]
-#[should_panic(expected: ('withdraw has no route',))]
+#[should_panic(expected: ('order has no route',))]
 fn withdraw_with_route_is_rejected() {
     let (ledger, _) = deploy();
     submit(ledger, 0, NOW + 3600, 50);
@@ -104,4 +104,28 @@ fn register_cancel_and_report_emit_events() {
     ledger.report_execution(0x1234_u256, 4663, 99_u256, 0xabc_u256);
     let events = spy.get_events().events;
     assert(events.span().len() == 3, 'expected three events');
+}
+
+#[test]
+fn pool_order_kinds_are_accepted_without_a_route() {
+    let (ledger, _) = deploy();
+    submit(ledger, 2, NOW + 3600, 0);
+    submit(ledger, 3, NOW + 3600, 0);
+    submit(ledger, 4, NOW + 3600, 0);
+    submit(ledger, 5, NOW + 3600, 0);
+    submit(ledger, 6, NOW + 3600, 0);
+}
+
+#[test]
+#[should_panic(expected: ('order has no route',))]
+fn pool_order_with_route_is_rejected() {
+    let (ledger, _) = deploy();
+    submit(ledger, 3, NOW + 3600, 50);
+}
+
+#[test]
+#[should_panic(expected: ('unknown order kind',))]
+fn kind_above_claim_fees_is_rejected() {
+    let (ledger, _) = deploy();
+    submit(ledger, 7, NOW + 3600, 0);
 }

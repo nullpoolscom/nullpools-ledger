@@ -7,6 +7,11 @@
 
 pub const KIND_WITHDRAW: u8 = 0;
 pub const KIND_SWAP: u8 = 1;
+pub const KIND_POOL_SWAP: u8 = 2;
+pub const KIND_CREATE_MARKET: u8 = 3;
+pub const KIND_ADD_LIQUIDITY: u8 = 4;
+pub const KIND_REMOVE_LIQUIDITY: u8 = 5;
+pub const KIND_CLAIM_FEES: u8 = 6;
 
 pub const PUBLIC_KEY_LEN: u32 = 1312;
 pub const SIGNATURE_LEN: u32 = 2420;
@@ -51,8 +56,8 @@ pub trait INullpoolsLedger<TContractState> {
 pub mod NullpoolsLedger {
     use starknet::get_block_timestamp;
     use super::{
-        INullpoolsLedger, KIND_SWAP, KIND_WITHDRAW, MAX_LIFETIME_SECONDS, MAX_ORDER_LEN, MAX_ROUTE_LEN,
-        PUBLIC_KEY_LEN, SIGNATURE_LEN,
+        INullpoolsLedger, KIND_CLAIM_FEES, KIND_SWAP, MAX_LIFETIME_SECONDS, MAX_ORDER_LEN,
+        MAX_ROUTE_LEN, PUBLIC_KEY_LEN, SIGNATURE_LEN,
     };
 
     #[storage]
@@ -139,7 +144,7 @@ pub mod NullpoolsLedger {
         ) {
             assert(chain_id != 0, 'chain id is zero');
             assert_evm_address(vault);
-            assert(kind == KIND_WITHDRAW || kind == KIND_SWAP, 'unknown order kind');
+            assert(kind <= KIND_CLAIM_FEES, 'unknown order kind');
             let now = get_block_timestamp();
             assert(deadline > now, 'order expired');
             assert(deadline - now <= MAX_LIFETIME_SECONDS, 'deadline too far');
@@ -148,7 +153,7 @@ pub mod NullpoolsLedger {
             if kind == KIND_SWAP {
                 assert(route.len() > 20, 'swap needs a route');
             } else {
-                assert(route.len() == 0, 'withdraw has no route');
+                assert(route.len() == 0, 'order has no route');
             }
             assert(public_key.len() == PUBLIC_KEY_LEN, 'bad public key length');
             assert(signature.len() == SIGNATURE_LEN, 'bad signature length');
