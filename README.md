@@ -1,13 +1,12 @@
-# Nullpools ledger (Starknet)
+# This repository has moved
 
-A mailbox for signed orders. It holds no funds, has no owner, no upgrade path and no storage. Each call
-validates its inputs and emits an event; relayers read the events and execute orders on the EVM vault,
-which verifies the ML-DSA signature itself. See `docs/STARKNET_LEDGER.md`.
+The Nullpools Starknet ledger now lives in
+**[nullpools-starknet](https://github.com/nullpoolscom/nullpools-starknet)**.
 
-```
-scarb build
-snforge test
-```
+This repository is archived and is no longer updated. It holds the same contract
+source, so nothing here is lost, but all fixes, releases and CI happen in
+`nullpools-starknet`.
 
-Status: builds with Scarb 2.14.0 and passes its 9 Starknet Foundry tests on GitHub Actions
-(`.github/workflows/starknet-ledger.yml`, log published to the `ci-logs` branch). Unaudited and not deployed.
+- Ledger contract on Starknet mainnet:
+  [`0x02e783bb4048cc218c921ad426f479ebf3b29c6091e1cc32b00e93f537d688e1`](https://voyager.online/contract/0x02e783bb4048cc218c921ad426f479ebf3b29c6091e1cc32b00e93f537d688e1)
+- All repositories: [github.com/nullpoolscom](https://github.com/nullpoolscom)
